@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cuatro Dígitos · CoderCup IA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(ellipse at top, #1A130D 0%, #0A0705 55%);
+    color: #F3EDE6;
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px 16px;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+
+  /* Header */
+  .header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-icon { width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: linear-gradient(135deg, #FF7A1A, #22D3EE); box-shadow: 0 8px 20px -6px rgba(0,0,0,0.5); }
+  .brand-title { font-size: 14px; font-weight: 700; line-height: 1; }
+  .brand-sub { font-size: 11px; color: #9C8F84; line-height: 1; margin-top: 4px; }
+  .btn-ghost { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: #9C8F84; background: transparent; border: 1px solid #2E241C; border-radius: 8px; padding: 6px 10px; cursor: pointer; transition: color .15s, border-color .15s; }
+  .btn-ghost:hover { color: #F3EDE6; border-color: #4A3A2E; }
+  .btn-ghost.active { color: #3DDC84; border-color: rgba(61,220,132,0.25); }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+
+  /* Estado global */
+  .status-card { border-radius: 16px; border: 1px solid #2E241C; background: linear-gradient(180deg, #1A130D, #120C08); padding: 16px; margin-bottom: 24px; }
+  .status-roles { display: flex; align-items: center; justify-content: space-between; font-size: 12px; margin-bottom: 12px; }
+  .role-emisor { color: #FF7A1A; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .role-receptor { color: #22D3EE; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 6px; height: 6px; border-radius: 999px; display: inline-block; }
+  .status-idle { font-size: 12px; color: #6B5F55; padding: 4px 0; }
+  .status-active { display: flex; align-items: center; gap: 12px; }
+  .status-info { flex: 1; }
+  .status-amount { font-size: 14px; font-weight: 600; }
+  .status-detail { font-size: 11px; color: #9C8F84; margin-top: 2px; }
+  .attempt-dots { display: flex; gap: 4px; }
+  .attempt-dot { width: 6px; height: 6px; border-radius: 999px; background: #2E241C; }
+  .attempt-dot.on { background: #FF7A1A; }
+
+  /* Timer circular */
+  .timer-wrap { position: relative; width: 44px; height: 44px; flex-shrink: 0; }
+  .timer-wrap svg { transform: rotate(-90deg); }
+  .timer-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+
+  /* Flujo de teléfonos */
+  .phones-row { display: grid; grid-template-columns: 1fr; gap: 40px; justify-items: center; align-items: start; }
+  @media (min-width: 640px) { .phones-row { grid-template-columns: 1fr auto 1fr; gap: 24px; } }
+  .phone-col { text-align: center; }
+  .step-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .flow-arrow { display: none; flex-direction: column; align-items: center; justify-content: center; padding-top: 96px; gap: 4px; }
+  @media (min-width: 640px) { .flow-arrow { display: flex; } }
+  .flow-arrow .arrow { font-size: 28px; color: #3A2C20; animation: arrowPulse 1.4s ease infinite; }
+  .flow-arrow.active .arrow { color: #FF7A1A; }
+  .flow-arrow .caption { font-size: 9px; color: #6B5F55; text-align: center; width: 64px; }
+
+  /* Mockup iPhone */
+  .phone-outer { position: relative; width: 280px; margin: 0 auto; }
+  .phone-glow { position: absolute; inset: -16px; border-radius: 58px; filter: blur(24px); opacity: 0; transition: opacity .7s; pointer-events: none; }
+  .phone-glow.on { opacity: 0.4; }
+  .side-btn { position: absolute; background: #2A2320; }
+  .btn-l1 { left: -3px; top: 96px; width: 3px; height: 24px; border-radius: 4px 0 0 4px; }
+  .btn-l2 { left: -3px; top: 128px; width: 3px; height: 40px; border-radius: 4px 0 0 4px; }
+  .btn-l3 { left: -3px; top: 176px; width: 3px; height: 40px; border-radius: 4px 0 0 4px; }
+  .btn-r1 { right: -3px; top: 112px; width: 3px; height: 56px; border-radius: 0 4px 4px 0; }
+  .phone-bezel { position: relative; border-radius: 48px; padding: 10px; background: linear-gradient(155deg, #24201C, #0A0705 60%); box-shadow: 0 30px 70px -18px rgba(0,0,0,0.75); }
+  .phone-screen { position: relative; border-radius: 38px; overflow: hidden; background: #0F0B09; min-height: 560px; border: 1px solid; }
+  .dynamic-island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 96px; height: 28px; background: #000; border-radius: 999px; z-index: 20; }
+  .status-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px 4px; font-size: 10px; color: #B8AFA6; font-weight: 500; }
+  .home-indicator { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; padding: 8px 0 10px; }
+  .home-indicator span { width: 112px; height: 4px; border-radius: 999px; background: #3A322C; }
+  .screen-content { padding: 8px 16px 16px; position: relative; z-index: 10; }
+  .screen-role { font-size: 10px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 12px; }
+  .screen-label { font-size: 10px; color: #9C8F84; margin-bottom: 2px; }
+  .screen-balance { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+
+  /* Notificación tipo banner iOS */
+  .notif-banner { position: absolute; top: 36px; left: 8px; right: 8px; z-index: 30; border-radius: 16px; padding: 10px 12px; display: none; gap: 8px; align-items: flex-start; background: rgba(20,15,10,0.94); backdrop-filter: blur(8px); border: 1px solid; animation: bannerIn 0.4s cubic-bezier(.2,.9,.3,1.2); }
+  .notif-banner.show { display: flex; }
+  .notif-icon { width: 24px; height: 24px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+  .notif-title { font-size: 11px; font-weight: 700; color: #F3EDE6; line-height: 1.2; }
+  .notif-body { font-size: 10px; color: #B8AFA6; line-height: 1.2; margin-top: 2px; }
+
+  /* Formulario emisor */
+  .field-label { font-size: 11px; color: #B8AFA6; display: block; margin-bottom: 6px; }
+  .field-input { width: 100%; background: #1C140E; border: 1px solid #3A2C20; border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; outline: none; color: #F3EDE6; transition: border-color .15s; }
+  .field-input:focus { border-color: #FF7A1A; }
+  .btn-primary { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; color: #0A0705; font-size: 14px; font-weight: 700; border-radius: 12px; padding: 10px 0; border: none; cursor: pointer; transition: transform .1s; }
+  .btn-primary:active { transform: scale(0.98); }
+
+  /* Código dictado */
+  .code-hint { font-size: 11px; color: #B8AFA6; margin-bottom: 12px; line-height: 1.5; text-align: center; }
+  .code-hint b { color: #F3EDE6; font-weight: 500; }
+  .code-row { display: flex; justify-content: center; gap: 8px; }
+  .code-box { width: 42px; height: 50px; border-radius: 12px; background: #1C140E; border: 2px solid; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; }
+
+  /* Input dígitos receptor */
+  .digit-input { width: 42px; height: 50px; border-radius: 12px; background: #1C140E; border: 2px solid #3A2C20; outline: none; text-align: center; font-size: 20px; font-weight: 700; color: #F3EDE6; transition: border-color .15s; }
+  .digit-input.filled { animation: digitPop 0.15s ease; }
+  .empty-state { font-size: 11px; color: #6B5F55; text-align: center; padding: 40px 0; }
+  .shake { animation: shakeX 0.4s ease; }
+
+  /* Historial */
+  .history-title { font-size: 11px; color: #9C8F84; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 500; margin-bottom: 8px; }
+  .history-row { width: 100%; display: flex; align-items: center; justify-content: space-between; border-radius: 12px; border: 1px solid #2E241C; background: #150F0A; padding: 10px 14px; font-size: 12px; color: #F3EDE6; cursor: pointer; margin-bottom: 6px; transition: border-color .15s; }
+  .history-row:hover { border-color: #4A3A2E; }
+  .history-left { display: flex; align-items: center; gap: 8px; }
+  .history-amount { font-weight: 500; }
+  .history-status { font-weight: 500; }
+
+  .footer-note { text-align: center; font-size: 10px; color: #4A3F37; margin-top: 32px; }
+
+  /* Overlay resultado */
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 50; padding: 0 24px; }
+  .overlay.show { display: flex; }
+  .overlay-card { border-radius: 16px; border: 2px solid; padding: 28px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 320px; background: #150F0A; animation: overlayIn 0.3s cubic-bezier(.34,1.56,.64,1); }
+  .overlay-icon { font-size: 52px; }
+  .overlay-title { font-size: 16px; font-weight: 700; margin-top: 12px; }
+  .overlay-sub { font-size: 12px; color: #9C8F84; margin-top: 4px; }
+
+  /* Modal comprobante */
+  .receipt-card { border-radius: 16px; border: 2px solid; padding: 24px 28px; max-width: 320px; width: 100%; background: #150F0A; animation: overlayIn 0.3s cubic-bezier(.34,1.56,.64,1); }
+  .receipt-head { text-align: center; margin-bottom: 16px; }
+  .receipt-icon { font-size: 40px; }
+  .receipt-status { font-size: 13px; font-weight: 700; margin-top: 8px; }
+  .receipt-rows { font-size: 12px; border-top: 1px solid #2E241C; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .receipt-row { display: flex; justify-content: space-between; }
+  .receipt-key { color: #9C8F84; }
+  .receipt-close { width: 100%; margin-top: 16px; font-size: 12px; font-weight: 600; color: #B8AFA6; background: transparent; border: 1px solid #2E241C; border-radius: 8px; padding: 8px 0; cursor: pointer; }
+  .receipt-close:hover { color: #F3EDE6; }
+
+  @keyframes shakeX { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(6px)} }
+  @keyframes overlayIn { 0%{transform:scale(0.85);opacity:0} 100%{transform:scale(1);opacity:1} }
+  @keyframes digitPop { 0%{transform:scale(1.25)} 100%{transform:scale(1)} }
+  @keyframes bannerIn { 0%{transform:translateY(-140%);opacity:0} 100%{transform:translateY(0);opacity:1} }
+  @keyframes arrowPulse { 0%,100%{opacity:0.4;transform:translateX(0)} 50%{opacity:1;transform:translateX(4px)} }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <div class="brand-icon">🔒</div>
+        <div>
+          <div class="brand-title">Cuatro Dígitos</div>
+          <div class="brand-sub">CoderCup IA · Proyecto final</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost" id="notifBtn" onclick="requestNotifPermission()">🔔 Activar notificaciones reales</button>
+        <button class="btn-ghost" onclick="resetDemo()">↺ Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="status-card">
+      <div class="status-roles">
+        <span class="role-emisor"><span class="dot" style="background:#FF7A1A"></span> Nico · emisor</span>
+        <span class="role-receptor">Vale · receptor <span class="dot" style="background:#22D3EE"></span></span>
+      </div>
+      <div id="statusBody"></div>
+    </div>
+
+    <div class="phones-row">
+      <div class="phone-col">
+        <span class="step-badge" style="background:rgba(255,122,26,0.13); color:#FF7A1A">PASO 1 · EMISOR</span>
+        <div class="phone-outer">
+          <div class="phone-glow" id="emisorGlow" style="background:#FF7A1A"></div>
+          <div class="side-btn btn-l1"></div><div class="side-btn btn-l2"></div><div class="side-btn btn-l3"></div><div class="side-btn btn-r1"></div>
+          <div class="phone-bezel">
+            <div class="phone-screen" style="border-color:rgba(255,122,26,0.25)">
+              <div class="dynamic-island"></div>
+              <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+              <div class="notif-banner" id="emisorBanner"></div>
+              <div class="screen-content" id="emisorScreen"></div>
+              <div class="home-indicator"><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow" id="flowArrow">
+        <div class="arrow">→</div>
+        <div class="caption">código de viva voz</div>
+      </div>
+
+      <div class="phone-col">
+        <span class="step-badge" style="background:rgba(34,211,238,0.13); color:#22D3EE">PASO 2 · RECEPTOR</span>
+        <div class="phone-outer">
+          <div class="phone-glow" id="receptorGlow" style="background:#22D3EE"></div>
+          <div class="side-btn btn-l1"></div><div class="side-btn btn-l2"></div><div class="side-btn btn-l3"></div><div class="side-btn btn-r1"></div>
+          <div class="phone-bezel">
+            <div class="phone-screen" style="border-color:rgba(34,211,238,0.25)">
+              <div class="dynamic-island"></div>
+              <div class="status-bar"><span>9:41</span><span>📶 🔋</span></div>
+              <div class="notif-banner" id="receptorBanner"></div>
+              <div class="screen-content" id="receptorScreen"></div>
+              <div class="home-indicator"><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="historySection" style="display:none; margin-top:32px;">
+      <div class="history-title">Historial · tocá para ver el comprobante</div>
+      <div id="historyList"></div>
+    </div>
+
+    <div class="footer-note">🔒 El código nunca se comparte por texto — solo de viva voz entre emisor y receptor.</div>
+  </div>
+
+  <div class="overlay" id="overlay"><div class="overlay-card" id="overlayCard"></div></div>
+  <div class="overlay" id="receiptOverlay" onclick="if(event.target===this) closeReceipt()"><div class="receipt-card" id="receiptCard"></div></div>
+
+<script>
+  const NAMES = { emisor: "Nico", receptor: "Vale" };
+  const TIME_LIMIT = 30;
+  const DEFAULT_AMOUNT = 100000;
+  const EMISOR_COLOR = "#FF7A1A";
+  const RECEPTOR_COLOR = "#22D3EE";
+  const SUCCESS_COLOR = "#3DDC84";
+  const DANGER_COLOR = "#FF5C5C";
+
+  let balances = { emisor: 250000, receptor: 32000 };
+  let pending = null;
+  let digits = ["", "", "", ""];
+  let history = [];
+  let timerInterval = null;
+  let bannerTimers = { emisor: null, receptor: null };
+  let amountValue = DEFAULT_AMOUNT;
+
+  function fmt(n) {
+    return n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
+  }
+  function genCode() {
+    return String(Math.floor(1000 + Math.random() * 9000));
+  }
+
+  function pushBanner(role, title, body, tone) {
+    const el = document.getElementById(role + "Banner");
+    const color = tone === "success" ? SUCCESS_COLOR : tone === "error" ? DANGER_COLOR : (role === "emisor" ? EMISOR_COLOR : RECEPTOR_COLOR);
+    const icon = tone === "success" ? "✅" : tone === "error" ? "❌" : "🔒";
+    el.style.borderColor = color + "55";
+    el.innerHTML = `<div class="notif-icon" style="background:${color}">${icon}</div><div><div class="notif-title">${title}</div><div class="notif-body">${body}</div></div>`;
+    el.classList.add("show");
+    clearTimeout(bannerTimers[role]);
+    bannerTimers[role] = setTimeout(() => el.classList.remove("show"), 3400);
+    sendRealNotification(title, body);
+  }
+
+  function requestNotifPermission() {
+    if (typeof Notification === "undefined") return;
+    Notification.requestPermission().then(updateNotifButton);
+  }
+  function updateNotifButton() {
+    const btn = document.getElementById("notifBtn");
+    if (typeof Notification === "undefined") { btn.style.display = "none"; return; }
+    if (Notification.permission === "granted") {
+      btn.textContent = "🔔 Notificaciones activas";
+      btn.classList.add("active");
+    } else {
+      btn.textContent = "🔔 Activar notificaciones reales";
+      btn.classList.remove("active");
+    }
+  }
+  function sendRealNotification(title, body) {
+    if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+      try { new Notification(title, { body }); } catch (e) {}
+    }
+  }
+
+  function showOverlay(type, title, subtitle) {
+    const color = type === "success" ? SUCCESS_COLOR : DANGER_COLOR;
+    const icon = type === "success" ? "✅" : "❌";
+    document.getElementById("overlayCard").style.borderColor = color;
+    document.getElementById("overlayCard").innerHTML = `
+      <div class="overlay-icon">${icon}</div>
+      <div class="overlay-title" style="color:${color}">${title}</div>
+      <div class="overlay-sub">${subtitle}</div>`;
+    const ov = document.getElementById("overlay");
+    ov.classList.add("show");
+    setTimeout(() => ov.classList.remove("show"), 1900);
+  }
+
+  function handleTransfer() {
+    const amountInput = document.getElementById("amountInput");
+    const amount = Number(amountInput.value);
+    if (!amount || amount <= 0 || amount > balances.emisor) return;
+    const code = genCode();
+    balances.emisor -= amount;
+    pending = { id: Date.now(), amount, code, attemptsLeft: 3, secondsLeft: TIME_LIMIT };
+    amountValue = DEFAULT_AMOUNT;
+    digits = ["", "", "", ""];
+    pushBanner("emisor", "Código generado", "Dictaselo a Vale de viva voz", "info");
+    pushBanner("receptor", "Nueva transferencia", `${NAMES.emisor} te envió ${fmt(amount)}`, "info");
+    startTimer();
+    render();
+  }
+
+  function handleDigitChange(i, val) {
+    if (!/^[0-9]?$/.test(val)) { render(); return; }
+    digits[i] = val;
+    render();
+    if (val && i < 3) {
+      const next = document.getElementById("digit" + (i + 1));
+      if (next) next.focus();
+    }
+  }
+  function handleDigitKeydown(i, e) {
+    if (e.key === "Backspace" && !digits[i] && i > 0) {
+      const prev = document.getElementById("digit" + (i - 1));
+      if (prev) prev.focus();
+    }
+  }
+
+  function submitCode() {
+    if (!pending) return;
+    const entered = digits.join("");
+    if (entered.length < 4) return;
+    if (entered === pending.code) {
+      balances.receptor += pending.amount;
+      history.unshift({ id: pending.id, amount: pending.amount, status: "acreditada", time: new Date().toLocaleString("es-AR") });
+      showOverlay("success", "¡Confirmado!", `Se acreditaron ${fmt(pending.amount)}`);
+      pushBanner("receptor", "¡Recibiste dinero!", `Se acreditaron ${fmt(pending.amount)}`, "success");
+      pushBanner("emisor", "Transferencia confirmada", `${NAMES.receptor} confirmó el código`, "success");
+      stopTimer();
+      pending = null;
+      digits = ["", "", "", ""];
+    } else {
+      pending.attemptsLeft -= 1;
+      const box = document.getElementById("receptorScreen");
+      box.classList.add("shake");
+      setTimeout(() => box.classList.remove("shake"), 400);
+      if (pending.attemptsLeft <= 0) {
+        balances.emisor += pending.amount;
+        history.unshift({ id: pending.id, amount: pending.amount, status: "devuelta", time: new Date().toLocaleString("es-AR") });
+        showOverlay("cancel", "Intentos agotados", `Volvieron ${fmt(pending.amount)} a ${NAMES.emisor}`);
+        pushBanner("emisor", "Transferencia cancelada", `Se agotaron los intentos. Volvieron ${fmt(pending.amount)}`, "error");
+        pushBanner("receptor", "Transferencia cancelada", "Se agotaron los 3 intentos", "error");
+        stopTimer();
+        pending = null;
+      } else {
+        pushBanner("receptor", "Código incorrecto", `${pending.attemptsLeft} intento${pending.attemptsLeft !== 1 ? "s" : ""} restante${pending.attemptsLeft !== 1 ? "s" : ""}`, "error");
+      }
+      digits = ["", "", "", ""];
+    }
+    render();
+    if (pending) setTimeout(() => { const d0 = document.getElementById("digit0"); if (d0) d0.focus(); }, 0);
+  }
+
+  function startTimer() {
+    stopTimer();
+    timerInterval = setInterval(() => {
+      if (!pending) { stopTimer(); return; }
+      pending.secondsLeft -= 1;
+      if (pending.secondsLeft <= 0) {
+        expirePending();
+        return;
+      }
+      render();
+    }, 1000);
+  }
+  function stopTimer() {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  }
+
+  function expirePending() {
+    const p = pending;
+    balances.emisor += p.amount;
+    history.unshift({ id: p.id, amount: p.amount, status: "vencida", time: new Date().toLocaleString("es-AR") });
+    showOverlay("cancel", "Tiempo agotado", `Volvieron ${fmt(p.amount)} a ${NAMES.emisor}`);
+    pushBanner("emisor", "Tiempo agotado", `Volvieron ${fmt(p.amount)} a tu cuenta`, "error");
+    pushBanner("receptor", "Transferencia vencida", "Pasaron 30s sin confirmar", "error");
+    stopTimer();
+    pending = null;
+    digits = ["", "", "", ""];
+    render();
+  }
+
+  function resetDemo() {
+    balances = { emisor: 250000, receptor: 32000 };
+    pending = null;
+    digits = ["", "", "", ""];
+    history = [];
+    amountValue = DEFAULT_AMOUNT;
+    stopTimer();
+    document.getElementById("emisorBanner").classList.remove("show");
+    document.getElementById("receptorBanner").classList.remove("show");
+    render();
+  }
+
+  function openReceipt(idx) {
+    const h = history[idx];
+    const ok = h.status === "acreditada";
+    const color = ok ? SUCCESS_COLOR : DANGER_COLOR;
+    const label = ok ? "Acreditada" : h.status === "vencida" ? "Devuelta · tiempo agotado" : "Devuelta · intentos agotados";
+    document.getElementById("receiptCard").style.borderColor = color;
+    document.getElementById("receiptCard").innerHTML = `
+      <div class="receipt-head">
+        <div class="receipt-icon">${ok ? "✅" : "❌"}</div>
+        <div class="receipt-status" style="color:${color}">${label}</div>
+      </div>
+      <div class="receipt-rows">
+        <div class="receipt-row"><span class="receipt-key">Operación Nº</span><span class="mono">${h.id}</span></div>
+        <div class="receipt-row"><span class="receipt-key">Monto</span><span class="mono" style="font-weight:600">${fmt(h.amount)}</span></div>
+        <div class="receipt-row"><span class="receipt-key">Fecha</span><span class="mono">${h.time}</span></div>
+        <div class="receipt-row"><span class="receipt-key">De → A</span><span>${NAMES.emisor} → ${NAMES.receptor}</span></div>
+      </div>
+      <button class="receipt-close" onclick="closeReceipt()">Cerrar</button>`;
+    document.getElementById("receiptOverlay").classList.add("show");
+  }
+  function closeReceipt() {
+    document.getElementById("receiptOverlay").classList.remove("show");
+  }
+
+  function render() {
+    // estado global
+    const statusBody = document.getElementById("statusBody");
+    const flowArrow = document.getElementById("flowArrow");
+    const emisorGlow = document.getElementById("emisorGlow");
+    const receptorGlow = document.getElementById("receptorGlow");
+
+    if (pending) {
+      const urgent = pending.secondsLeft <= 10;
+      const timerColor = urgent ? DANGER_COLOR : EMISOR_COLOR;
+      const r = 19, c = 2 * Math.PI * r;
+      const offset = c * (1 - pending.secondsLeft / TIME_LIMIT);
+      statusBody.innerHTML = `
+        <div class="status-active">
+          <div class="timer-wrap">
+            <svg width="44" height="44">
+              <circle cx="22" cy="22" r="${r}" stroke="#241C15" stroke-width="3" fill="none"/>
+              <circle cx="22" cy="22" r="${r}" stroke="${timerColor}" stroke-width="3" fill="none" stroke-linecap="round"
+                stroke-dasharray="${c}" stroke-dashoffset="${offset}" style="transition:stroke-dashoffset 1s linear, stroke .3s"/>
+            </svg>
+            <div class="timer-num" style="color:${timerColor}">${pending.secondsLeft}</div>
+          </div>
+          <div class="status-info">
+            <div class="status-amount mono">${fmt(pending.amount)}</div>
+            <div class="status-detail">${pending.attemptsLeft} intento${pending.attemptsLeft !== 1 ? "s" : ""} restante${pending.attemptsLeft !== 1 ? "s" : ""}${urgent ? ` <span style="color:${DANGER_COLOR};font-weight:600">· se cancela pronto</span>` : ""}</div>
+          </div>
+          <div class="attempt-dots">
+            ${[0, 1, 2].map(i => `<div class="attempt-dot ${i < pending.attemptsLeft ? "on" : ""}"></div>`).join("")}
+          </div>
+        </div>`;
+      flowArrow.classList.add("active");
+      emisorGlow.classList.add("on");
+      receptorGlow.classList.add("on");
+    } else {
+      statusBody.innerHTML = `<div class="status-idle">Sin transferencias en curso. Iniciá una desde el teléfono de ${NAMES.emisor}.</div>`;
+      flowArrow.classList.remove("active");
+      emisorGlow.classList.remove("on");
+      receptorGlow.classList.remove("on");
+    }
+
+    // pantalla emisor
+    const emisorScreen = document.getElementById("emisorScreen");
+    let emisorHtml = `
+      <div class="screen-role" style="color:${EMISOR_COLOR}">EMISOR · ${NAMES.emisor}</div>
+      <div class="screen-label">Saldo disponible</div>
+      <div class="screen-balance mono">${fmt(balances.emisor)}</div>`;
+    if (!pending) {
+      emisorHtml += `
+        <label class="field-label">Transferir a ${NAMES.receptor}</label>
+        <input class="field-input mono" type="number" id="amountInput" value="${amountValue}" placeholder="$ 0" oninput="amountValue = this.value" />
+        <button class="btn-primary" style="background:${EMISOR_COLOR}" onclick="handleTransfer()">➤ Transferir</button>`;
+    } else {
+      emisorHtml += `
+        <div class="code-hint">Dictale este código a ${NAMES.receptor} <b>de viva voz</b>. No lo escribas por chat.</div>
+        <div class="code-row">
+          ${pending.code.split("").map(d => `<div class="code-box" style="border-color:${EMISOR_COLOR}; color:${EMISOR_COLOR}">${d}</div>`).join("")}
+        </div>`;
+    }
+    emisorScreen.innerHTML = emisorHtml;
+
+    // pantalla receptor
+    const receptorScreen = document.getElementById("receptorScreen");
+    let receptorHtml = `
+      <div class="screen-role" style="color:${RECEPTOR_COLOR}">RECEPTOR · ${NAMES.receptor}</div>
+      <div class="screen-label">Saldo disponible</div>
+      <div class="screen-balance mono">${fmt(balances.receptor)}</div>`;
+    if (pending) {
+      receptorHtml += `
+        <div style="font-size:11px; color:#F3EDE6; margin-bottom:4px;">${NAMES.emisor} te envió <b>${fmt(pending.amount)}</b></div>
+        <div style="font-size:10px; color:#9C8F84; margin-bottom:12px;">Pedile el código de 4 dígitos para recibirlo.</div>
+        <div class="code-row" style="margin-bottom:16px;">
+          ${digits.map((d, i) => `<input class="digit-input ${d ? "filled" : ""}" id="digit${i}" value="${d}" maxlength="1" inputmode="numeric"
+            style="border-color:${d ? RECEPTOR_COLOR : "#3A2C20"}"
+            oninput="handleDigitChange(${i}, this.value)" onkeydown="handleDigitKeydown(${i}, event)" />`).join("")}
+        </div>
+        <button class="btn-primary" style="background:${RECEPTOR_COLOR}" onclick="submitCode()">Confirmar →</button>`;
+    } else {
+      receptorHtml += `<div class="empty-state">Sin transferencias pendientes.</div>`;
+    }
+    receptorScreen.innerHTML = receptorHtml;
+
+    // historial
+    const historySection = document.getElementById("historySection");
+    const historyList = document.getElementById("historyList");
+    if (history.length > 0) {
+      historySection.style.display = "block";
+      historyList.innerHTML = history.map((h, idx) => {
+        const ok = h.status === "acreditada";
+        const color = ok ? SUCCESS_COLOR : DANGER_COLOR;
+        const label = ok ? "Acreditada" : h.status === "vencida" ? "Tiempo agotado" : "Intentos agotados";
+        return `<div class="history-row" onclick="openReceipt(${idx})">
+          <div class="history-left"><span>${ok ? "✅" : "❌"}</span><span class="history-amount mono">${fmt(h.amount)}</span></div>
+          <span class="history-status" style="color:${color}">${label}</span>
+        </div>`;
+      }).join("");
+    } else {
+      historySection.style.display = "none";
+    }
+  }
+
+  updateNotifButton();
+  render();
+</script>
+</body>
+</html>
