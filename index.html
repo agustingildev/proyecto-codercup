@@ -29,11 +29,15 @@
   .btn-ghost.active { color: #00A650; border-color: rgba(0,166,80,0.3); background: #EEFAF2; }
   .header-actions { display: flex; align-items: center; gap: 8px; }
 
-  .context-card { background: #fff; border: 1px solid #E1E5EB; border-radius: 16px; padding: 20px 22px; margin-bottom: 28px; box-shadow: 0 2px 10px -4px rgba(20,25,40,0.06); }
+  .context-card { background: #fff; border: 1px solid #E1E5EB; border-radius: 16px; padding: 20px 22px; margin-bottom: 16px; box-shadow: 0 2px 10px -4px rgba(20,25,40,0.06); }
   .context-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
   @media (min-width: 720px) { .context-grid { grid-template-columns: repeat(4, 1fr); } }
   .context-item .ctx-label { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; color: #0099E5; margin-bottom: 4px; }
   .context-item .ctx-text { font-size: 12px; color: #4B5364; line-height: 1.5; }
+
+  .guide-card { border: 1.5px dashed #C9CFD9; border-radius: 14px; padding: 12px 16px; margin-bottom: 28px; font-size: 11px; color: #6B7280; line-height: 1.7; background: repeating-linear-gradient(135deg, #F7F8FA, #F7F8FA 10px, #F2F4F7 10px, #F2F4F7 20px); }
+  .guide-card b { color: #1A1D29; font-weight: 700; }
+  .guide-title { font-size: 10px; font-weight: 700; color: #9AA2B1; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 6px; }
 
   .phones-row { display: grid; grid-template-columns: 1fr; gap: 40px; justify-items: center; align-items: start; }
   @media (min-width: 640px) { .phones-row { grid-template-columns: 1fr auto 1fr; gap: 24px; } }
@@ -54,7 +58,7 @@
   .btn-l3 { left: -3px; top: 176px; width: 3px; height: 40px; border-radius: 4px 0 0 4px; }
   .btn-r1 { right: -3px; top: 112px; width: 3px; height: 56px; border-radius: 0 4px 4px 0; }
   .phone-bezel { position: relative; border-radius: 48px; padding: 10px; background: linear-gradient(155deg, #F3F4F7, #C9CDD6 65%, #AEB3BE); box-shadow: 0 30px 60px -18px rgba(20,25,40,0.28); }
-  .phone-screen { position: relative; border-radius: 38px; overflow: hidden; background: #FFFFFF; min-height: 580px; border: 1px solid; }
+  .phone-screen { position: relative; border-radius: 38px; overflow: hidden; background: #FFFFFF; min-height: 600px; border: 1px solid; }
   .dynamic-island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 96px; height: 28px; background: #000; border-radius: 999px; z-index: 20; }
   .status-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 6px; font-size: 10px; color: #4B5364; font-weight: 600; }
   .home-indicator { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; padding: 8px 0 10px; }
@@ -64,6 +68,7 @@
   .screen-label { font-size: 10px; color: #9AA2B1; margin-bottom: 3px; }
   .screen-balance { font-size: 21px; font-weight: 700; margin-bottom: 22px; color: #1A1D29; }
 
+  /* Notificación tipo banner iOS: SOLO dentro del teléfono */
   .notif-banner { position: absolute; top: 40px; left: 8px; right: 8px; z-index: 30; border-radius: 16px; padding: 10px 12px; display: none; gap: 8px; align-items: flex-start; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border: 1px solid; box-shadow: 0 8px 24px -8px rgba(20,25,40,0.25); animation: bannerIn 0.4s cubic-bezier(.2,.9,.3,1.2); }
   .notif-banner.show { display: flex; }
   .notif-icon { width: 24px; height: 24px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
@@ -76,16 +81,26 @@
   .pending-detail { font-size: 10px; color: #8A93A3; margin-top: 2px; }
   .attempt-dots { display: flex; gap: 5px; justify-content: center; margin-top: 14px; }
   .attempt-dot { width: 6px; height: 6px; border-radius: 999px; background: #DFE3E9; }
-  .attempt-dot.on { background: #0099E5; }
   .timer-wrap { position: relative; width: 38px; height: 38px; flex-shrink: 0; }
   .timer-wrap svg { transform: rotate(-90deg); }
   .timer-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
 
   .field-label { font-size: 11px; color: #6B7280; display: block; margin-bottom: 8px; }
-  .field-input { width: 100%; background: #F5F7FA; border: 1.5px solid #E1E5EB; border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-bottom: 16px; outline: none; color: #1A1D29; transition: border-color .15s; }
+  .field-input { width: 100%; background: #F5F7FA; border: 1.5px solid #E1E5EB; border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-bottom: 12px; outline: none; color: #1A1D29; transition: border-color .15s; }
   .field-input:focus { border-color: #0099E5; background: #fff; }
-  .btn-primary { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; font-size: 14px; font-weight: 700; border-radius: 12px; padding: 12px 0; border: none; cursor: pointer; transition: transform .1s, opacity .15s; margin-top: 18px; }
+  .btn-primary { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; font-size: 13px; font-weight: 700; border-radius: 12px; padding: 11px 0; border: none; cursor: pointer; transition: transform .1s, opacity .15s; }
   .btn-primary:active { transform: scale(0.98); }
+  .btn-secondary { width: 100%; font-size: 12px; font-weight: 600; color: #6B7280; background: transparent; border: 1px solid #E1E5EB; border-radius: 12px; padding: 9px 0; cursor: pointer; margin-top: 8px; }
+  .btn-secondary:hover { color: #1A1D29; border-color: #C9CFD9; }
+
+  /* Tarjeta de resultado de búsqueda de alias/CBU */
+  .lookup-result { border-radius: 14px; border: 1.5px solid #E1E5EB; padding: 14px; margin: 4px 0 12px; display: flex; align-items: center; gap: 10px; text-align: left; }
+  .lookup-avatar { width: 36px; height: 36px; border-radius: 999px; background: #E7EAF0; color: #4B5364; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+  .lookup-name { font-size: 13px; font-weight: 700; color: #1A1D29; }
+  .lookup-sub { font-size: 10px; color: #8A93A3; margin-top: 1px; }
+  .lookup-error { font-size: 11px; color: #E53935; background: #FDEEEE; border: 1px solid #F6D0D0; border-radius: 12px; padding: 10px 12px; margin: 4px 0 12px; text-align: left; }
+  .recipient-tag { font-size: 11px; color: #4B5364; background: #F5F7FA; border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; text-align: left; display: flex; justify-content: space-between; align-items: center; }
+  .recipient-tag a { color: #0099E5; font-weight: 600; cursor: pointer; text-decoration: none; }
 
   .code-hint { font-size: 11px; color: #6B7280; margin-bottom: 18px; line-height: 1.6; text-align: center; }
   .code-hint b { color: #1A1D29; font-weight: 600; }
@@ -100,15 +115,13 @@
   .empty-state { font-size: 11px; color: #AEB4C0; text-align: center; padding: 60px 0; }
   .shake { animation: shakeX 0.4s ease; }
 
-  /* Lock screen del receptor */
-  .lock-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 70px 20px 30px; cursor: pointer; user-select: none; text-align: center; min-height: 480px; }
+  .lock-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 70px 20px 30px; cursor: pointer; user-select: none; text-align: center; min-height: 500px; }
   .lock-time { font-size: 44px; font-weight: 300; color: #1A1D29; margin-bottom: 2px; }
   .lock-date { font-size: 12px; color: #8A93A3; margin-bottom: 40px; text-transform: capitalize; }
   .lock-icon { font-size: 22px; margin-bottom: 10px; opacity: 0.6; }
   .lock-hint { font-size: 11px; color: #AEB4C0; margin-top: 40px; }
   .lock-hint b { color: #6B7280; }
 
-  /* Cuadro de alerta de transferencia entrante */
   .alert-card { border-radius: 18px; border: 1.5px solid; background: #FFF9F5; padding: 20px 18px; text-align: center; margin-top: 6px; animation: popIn 0.35s ease; }
   .alert-icon { font-size: 26px; margin-bottom: 6px; }
   .alert-title { font-size: 13px; font-weight: 700; color: #1A1D29; }
@@ -130,13 +143,9 @@
 
   .footer-note { text-align: center; font-size: 10px; color: #A3AAB8; margin-top: 32px; }
 
+  /* Modal comprobante: acción explícita del usuario, no automática */
   .overlay { position: fixed; inset: 0; background: rgba(20,25,40,0.45); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 50; padding: 0 24px; }
   .overlay.show { display: flex; }
-  .overlay-card { border-radius: 16px; border: 2px solid; padding: 28px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 320px; background: #fff; animation: overlayIn 0.3s cubic-bezier(.34,1.56,.64,1); }
-  .overlay-icon { font-size: 52px; }
-  .overlay-title { font-size: 16px; font-weight: 700; margin-top: 12px; }
-  .overlay-sub { font-size: 12px; color: #6B7280; margin-top: 4px; }
-
   .receipt-card { border-radius: 16px; border: 2px solid; padding: 24px 28px; max-width: 320px; width: 100%; background: #fff; animation: overlayIn 0.3s cubic-bezier(.34,1.56,.64,1); }
   .receipt-head { text-align: center; margin-bottom: 16px; }
   .receipt-icon { font-size: 40px; }
@@ -181,13 +190,19 @@
         </div>
         <div class="context-item">
           <div class="ctx-label">FORMATO</div>
-          <div class="ctx-text">El emisor genera un código de 4 dígitos y se lo dicta de viva voz. El receptor tiene 3 intentos y 30 segundos para confirmarlo.</div>
+          <div class="ctx-text">El emisor busca al destinatario por alias o CBU, confirma que el nombre coincide, y le dicta un código de 4 dígitos. El receptor tiene 3 intentos y 30 segundos.</div>
         </div>
         <div class="context-item">
           <div class="ctx-label">EJEMPLO</div>
-          <div class="ctx-text">Nico le transfiere $100.000 a Vale, le dicta el código, y Vale lo ingresa para recibir el dinero.</div>
+          <div class="ctx-text">Nico busca "vale.mp", confirma que es Vale, transfiere $100.000 y le dicta el código.</div>
         </div>
       </div>
+    </div>
+
+    <div class="guide-card">
+      <div class="guide-title">🎬 Guía para grabar (no es parte de la app)</div>
+      Alias/CBU correcto → <b>vale.mp</b> o <b>12345678910</b> → resuelve a <b>Vale Gómez</b> (la persona real).<br/>
+      Alias con error de tipeo → <b>vale.mmp</b> → resuelve a <b>Valentina Ríos</b>, una persona distinta. Mostralo en cámara antes del código para explicar el riesgo de no revisar el nombre.
     </div>
 
     <div class="phones-row">
@@ -239,18 +254,23 @@
     <div class="footer-note">🔒 El código nunca se comparte por texto — solo de viva voz entre emisor y receptor.</div>
   </div>
 
-  <div class="overlay" id="overlay"><div class="overlay-card" id="overlayCard"></div></div>
   <div class="overlay" id="receiptOverlay" onclick="if(event.target===this) closeReceipt()"><div class="receipt-card" id="receiptCard"></div></div>
 
 <script>
   const NAMES = { emisor: "Nico", receptor: "Vale" };
-  const ALIAS_EMISOR = "nico.mp";
   const TIME_LIMIT = 30;
-  const DEFAULT_AMOUNT = 100000;
+  const BANNER_DURATION = 5000; // mínimo 5 segundos, se aprecian bien
   const EMISOR_COLOR = "#0099E5";
   const RECEPTOR_COLOR = "#FF6A3D";
   const SUCCESS_COLOR = "#00A650";
   const DANGER_COLOR = "#E53935";
+
+  // Directorio simulado: alias/CBU correctos vs. un error de tipeo que resuelve a otra persona real
+  const CONTACTS = {
+    "vale.mp": { name: "Vale Gómez", sub: "alias · vale.mp" },
+    "12345678910": { name: "Vale Gómez", sub: "CBU · 12345678910" },
+    "vale.mmp": { name: "Valentina Ríos", sub: "alias · vale.mmp — cuenta distinta" }
+  };
 
   let balances = { emisor: 250000, receptor: 32000 };
   let pending = null;
@@ -258,11 +278,18 @@
   let history = [];
   let timerInterval = null;
   let bannerTimers = { emisor: null, receptor: null };
-  let amountValue = DEFAULT_AMOUNT;
+  let amountValue = 0;
   let receptorLocked = true;
+
+  let lookupResult = null;   // {name, sub} | 'notfound' | null
+  let recipientConfirmed = null; // {name, sub} | null
+  let aliasInputValue = "";
 
   function fmt(n) {
     return n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
+  }
+  function fmtPlain(n) {
+    return "$" + n.toLocaleString("es-AR");
   }
   function genCode() {
     return String(Math.floor(1000 + Math.random() * 9000));
@@ -276,7 +303,7 @@
     el.innerHTML = `<div class="notif-icon" style="background:${color}22; color:${color}">${icon}</div><div><div class="notif-title">${title}</div><div class="notif-body">${body}</div></div>`;
     el.classList.add("show");
     clearTimeout(bannerTimers[role]);
-    bannerTimers[role] = setTimeout(() => el.classList.remove("show"), 3400);
+    bannerTimers[role] = setTimeout(() => el.classList.remove("show"), BANNER_DURATION);
     sendRealNotification(title, body);
   }
 
@@ -301,35 +328,55 @@
     }
   }
 
-  function showOverlay(type, title, subtitle) {
-    const color = type === "success" ? SUCCESS_COLOR : DANGER_COLOR;
-    const icon = type === "success" ? "✅" : "❌";
-    document.getElementById("overlayCard").style.borderColor = color;
-    document.getElementById("overlayCard").innerHTML = `
-      <div class="overlay-icon">${icon}</div>
-      <div class="overlay-title" style="color:${color}">${title}</div>
-      <div class="overlay-sub">${subtitle}</div>`;
-    const ov = document.getElementById("overlay");
-    ov.classList.add("show");
-    setTimeout(() => ov.classList.remove("show"), 1900);
-  }
-
   function unlockReceptor() {
     receptorLocked = false;
     render();
   }
 
+  // --- Paso 1 del emisor: búsqueda de alias/CBU ---
+  function lookupAlias() {
+    const val = aliasInputValue.trim().toLowerCase();
+    if (!val) return;
+    const found = CONTACTS[val];
+    lookupResult = found ? found : "notfound";
+    render();
+  }
+  function resetLookup() {
+    lookupResult = null;
+    recipientConfirmed = null;
+    aliasInputValue = "";
+    render();
+  }
+  function confirmRecipient() {
+    if (!lookupResult || lookupResult === "notfound") return;
+    recipientConfirmed = lookupResult;
+    aliasInputValue = "";
+    render();
+  }
+  function changeRecipient() {
+    recipientConfirmed = null;
+    lookupResult = null;
+    aliasInputValue = "";
+    render();
+  }
+
+  function handleAmountInput(el) {
+    let raw = el.value.replace(/[^\d]/g, "");
+    if (raw === "") raw = "0";
+    amountValue = parseInt(raw, 10);
+    el.value = fmtPlain(amountValue);
+    requestAnimationFrame(() => el.setSelectionRange(el.value.length, el.value.length));
+  }
+
   function handleTransfer() {
-    const amountInput = document.getElementById("amountInput");
-    const amount = Number(amountInput.value);
-    if (!amount || amount <= 0 || amount > balances.emisor) return;
+    if (!amountValue || amountValue <= 0 || amountValue > balances.emisor) return;
     const code = genCode();
-    balances.emisor -= amount;
-    pending = { id: Date.now(), amount, code, attemptsLeft: 3, secondsLeft: TIME_LIMIT };
-    amountValue = DEFAULT_AMOUNT;
+    balances.emisor -= amountValue;
+    pending = { id: Date.now(), amount: amountValue, code, attemptsLeft: 3, secondsLeft: TIME_LIMIT };
+    amountValue = 0;
     digits = ["", "", "", ""];
-    pushBanner("emisor", "Código generado", "Dictaselo a Vale de viva voz", "info");
-    pushBanner("receptor", "Nueva transferencia", `${NAMES.emisor} te envió ${fmt(amount)}`, "info");
+    pushBanner("emisor", "Código generado", "Dictaselo de viva voz", "info");
+    pushBanner("receptor", "Nueva transferencia", `${NAMES.emisor} te envió ${fmt(pending.amount)}`, "info");
     startTimer();
     render();
   }
@@ -368,7 +415,6 @@
     if (entered === pending.code) {
       balances.receptor += pending.amount;
       history.unshift({ id: pending.id, amount: pending.amount, status: "acreditada", time: new Date().toLocaleString("es-AR") });
-      showOverlay("success", "¡Confirmado!", `Se acreditaron ${fmt(pending.amount)}`);
       pushBanner("receptor", "¡Recibiste dinero!", `Se acreditaron ${fmt(pending.amount)}`, "success");
       pushBanner("emisor", "Transferencia confirmada", `${NAMES.receptor} confirmó el código`, "success");
       stopTimer();
@@ -384,7 +430,6 @@
       if (pending.attemptsLeft <= 0) {
         balances.emisor += pending.amount;
         history.unshift({ id: pending.id, amount: pending.amount, status: "devuelta", time: new Date().toLocaleString("es-AR") });
-        showOverlay("cancel", "Intentos agotados", `Volvieron ${fmt(pending.amount)} a ${NAMES.emisor}`);
         pushBanner("emisor", "Transferencia cancelada", `Se agotaron los intentos. Volvieron ${fmt(pending.amount)}`, "error");
         pushBanner("receptor", "Transferencia cancelada", "Se agotaron los 3 intentos", "error");
         stopTimer();
@@ -449,7 +494,6 @@
     const p = pending;
     balances.emisor += p.amount;
     history.unshift({ id: p.id, amount: p.amount, status: "vencida", time: new Date().toLocaleString("es-AR") });
-    showOverlay("cancel", "Tiempo agotado", `Volvieron ${fmt(p.amount)} a ${NAMES.emisor}`);
     pushBanner("emisor", "Tiempo agotado", `Volvieron ${fmt(p.amount)} a tu cuenta`, "error");
     pushBanner("receptor", "Transferencia vencida", "Pasaron 30s sin confirmar", "error");
     stopTimer();
@@ -463,8 +507,11 @@
     pending = null;
     digits = ["", "", "", ""];
     history = [];
-    amountValue = DEFAULT_AMOUNT;
+    amountValue = 0;
     receptorLocked = true;
+    lookupResult = null;
+    recipientConfirmed = null;
+    aliasInputValue = "";
     stopTimer();
     document.getElementById("emisorBanner").classList.remove("show");
     document.getElementById("receptorBanner").classList.remove("show");
@@ -516,12 +563,8 @@
       <div class="screen-role" style="color:${EMISOR_COLOR}">EMISOR · ${NAMES.emisor}</div>
       <div class="screen-label">Saldo disponible</div>
       <div class="screen-balance mono">${fmt(balances.emisor)}</div>`;
-    if (!pending) {
-      emisorHtml += `
-        <label class="field-label">Transferir a ${NAMES.receptor}</label>
-        <input class="field-input mono" type="number" id="amountInput" value="${amountValue}" placeholder="$ 0" oninput="amountValue = this.value" />
-        <button class="btn-primary" style="background:${EMISOR_COLOR}; margin-top:0;" onclick="handleTransfer()">➤ Transferir</button>`;
-    } else {
+
+    if (pending) {
       const r = 16, c = 2 * Math.PI * r;
       const offset = c * (1 - pending.secondsLeft / TIME_LIMIT);
       const urgent = pending.secondsLeft <= 10;
@@ -545,6 +588,34 @@
         <div class="code-row">
           ${pending.code.split("").map(d => `<div class="code-box" style="border-color:${EMISOR_COLOR}; color:${EMISOR_COLOR}">${d}</div>`).join("")}
         </div>`;
+    } else if (recipientConfirmed) {
+      emisorHtml += `
+        <div class="recipient-tag">
+          <span>Transferís a <b>${recipientConfirmed.name}</b></span>
+          <a onclick="changeRecipient()">cambiar</a>
+        </div>
+        <label class="field-label">Monto</label>
+        <input class="field-input mono" type="text" inputmode="numeric" id="amountInput" value="${fmtPlain(amountValue)}" oninput="handleAmountInput(this)" />
+        <button class="btn-primary" style="background:${EMISOR_COLOR}" onclick="handleTransfer()">➤ Transferir</button>`;
+    } else {
+      emisorHtml += `
+        <label class="field-label">Transferir a (alias o CBU)</label>
+        <input class="field-input mono" type="text" id="aliasInput" placeholder="alias.mp o CBU" value="${aliasInputValue}" oninput="aliasInputValue = this.value" />
+        <button class="btn-primary" style="background:${EMISOR_COLOR}" onclick="lookupAlias()">Buscar cuenta</button>`;
+      if (lookupResult === "notfound") {
+        emisorHtml += `<div class="lookup-error">No encontramos ninguna cuenta con ese alias o CBU. Revisalo e intentá de nuevo.</div>`;
+      } else if (lookupResult) {
+        emisorHtml += `
+          <div class="lookup-result" style="border-color:${EMISOR_COLOR}55">
+            <div class="lookup-avatar">${lookupResult.name.charAt(0)}</div>
+            <div>
+              <div class="lookup-name">${lookupResult.name}</div>
+              <div class="lookup-sub">${lookupResult.sub}</div>
+            </div>
+          </div>
+          <button class="btn-primary" style="background:${SUCCESS_COLOR}" onclick="confirmRecipient()">Es esta persona, continuar</button>
+          <button class="btn-secondary" onclick="resetLookup()">Buscar otro</button>`;
+      }
     }
     emisorScreen.innerHTML = emisorHtml;
 
@@ -573,7 +644,7 @@
         receptorHtml += `
           <div class="alert-card" id="receptorAlertCard" style="border-color:${RECEPTOR_COLOR}55">
             <div class="alert-icon">⚠️</div>
-            <div class="alert-title">${NAMES.emisor} <span class="alert-alias">(alias ${ALIAS_EMISOR})</span></div>
+            <div class="alert-title">${NAMES.emisor} <span class="alert-alias">(alias vale.mp)</span></div>
             <div class="alert-sub">te quiere transferir</div>
             <div class="alert-amount mono" style="color:${RECEPTOR_COLOR}">${fmt(pending.amount)}</div>
             <div class="code-row">
